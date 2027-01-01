@@ -10,7 +10,7 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>তিতাস একটি নদীর নাম — v3.8</title>
+<title>তিতাস একটি নদীর নাম — v3.9</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -138,7 +138,7 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
     #adm-pane-settings {
       padding: 10px 14px !important;
       gap: 10px !important;
-      overflow-y: hidden !important;
+      overflow-y: auto !important;
     }
     #adm-pane-settings .rv-form-field {
       margin-bottom: 6px !important;
@@ -169,6 +169,188 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
     #admin-modal .rv-modal-foot {
       padding: 6px 14px !important;
     }
+  }
+
+  /* v3.9: Satisfying riverine donation thank-you celebration overlay */
+  #don-thanks-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 320;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 14, 18, 0.84);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 14px;
+  }
+  #don-thanks-modal.open {
+    display: flex;
+    animation: dtFadeIn 0.28s ease-out both;
+  }
+  @keyframes dtFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .dt-card {
+    position: relative;
+    overflow: hidden;
+    width: min(440px, 94vw);
+    border-radius: 10px;
+    border: 1px solid rgba(212, 173, 99, 0.55);
+    background: radial-gradient(circle at 50% 0%, rgba(212, 173, 99, 0.16), transparent 58%),
+                linear-gradient(165deg, #10242b 0%, #0b181d 100%);
+    box-shadow: 0 22px 58px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(239, 234, 224, 0.14);
+    padding: 20px 22px 18px;
+    text-align: center;
+    color: #efeae0;
+    animation: dtPop 0.42s cubic-bezier(0.2, 1.18, 0.35, 1) both;
+  }
+  @keyframes dtPop {
+    0% { opacity: 0; transform: scale(0.86) translateY(16px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .dt-badge-wrap {
+    position: relative;
+    width: 74px;
+    height: 74px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dt-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(212, 173, 99, 0.65);
+    animation: dtRipple 2.2s ease-out infinite;
+    pointer-events: none;
+  }
+  .dt-ripple.r2 {
+    animation-delay: 0.72s;
+  }
+  @keyframes dtRipple {
+    0% { transform: scale(0.75); opacity: 0.85; }
+    100% { transform: scale(1.95); opacity: 0; }
+  }
+  .dt-badge {
+    position: relative;
+    z-index: 2;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #d4ad63, #9e7733);
+    box-shadow: 0 6px 20px rgba(201, 161, 90, 0.42), inset 0 1px 2px rgba(255, 248, 224, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dt-check-path {
+    stroke-dasharray: 42;
+    stroke-dashoffset: 42;
+    animation: dtDrawCheck 0.55s ease-out 0.22s forwards;
+  }
+  @keyframes dtDrawCheck {
+    to { stroke-dashoffset: 0; }
+  }
+  .dt-spark {
+    position: absolute;
+    bottom: 10px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e2be76;
+    opacity: 0;
+    pointer-events: none;
+    animation: dtRise 2.8s ease-out infinite;
+  }
+  .dt-spark.s1 { left: 14%; animation-delay: 0.1s; }
+  .dt-spark.s2 { left: 26%; animation-delay: 0.7s; width: 4px; height: 4px; background: #c44a38; }
+  .dt-spark.s3 { left: 74%; animation-delay: 0.4s; width: 4px; height: 4px; }
+  .dt-spark.s4 { left: 86%; animation-delay: 1.0s; background: #c44a38; }
+  .dt-spark.s5 { left: 50%; animation-delay: 1.3s; width: 6px; height: 6px; }
+  @keyframes dtRise {
+    0% { opacity: 0; transform: translateY(0) scale(0.6); }
+    20% { opacity: 0.85; }
+    100% { opacity: 0; transform: translateY(-190px) scale(1.1); }
+  }
+  .dt-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: #d4ad63;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .dt-title {
+    margin: 0 0 6px;
+    font-size: 19px;
+    line-height: 1.35;
+    color: #f6f1e6;
+    font-weight: 700;
+  }
+  .dt-sub {
+    margin: 0 auto 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(239, 234, 224, 0.82);
+    max-width: 350px;
+  }
+  .dt-receipt {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(6, 15, 19, 0.65);
+    border: 1px solid rgba(212, 173, 99, 0.28);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    text-align: left;
+  }
+  .dt-receipt-item span {
+    display: block;
+    font-size: 10px;
+    color: rgba(239, 234, 224, 0.56);
+    margin-bottom: 1px;
+  }
+  .dt-receipt-item strong {
+    color: #efeae0;
+    font-weight: 600;
+  }
+  .dt-receipt-item strong.dt-amt {
+    color: #e2be76;
+    font-size: 13.5px;
+  }
+  .dt-done-btn {
+    min-width: 150px;
+    height: 44px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #efeae0, #ddd5c4);
+    color: #0c191e;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .dt-done-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  }
+  .dt-done-btn:active {
+    transform: scale(0.97);
+  }
+  @media (max-height: 420px) and (orientation: landscape) {
+    .dt-card { padding: 14px 18px 12px; }
+    .dt-badge-wrap { width: 58px; height: 58px; margin-bottom: 8px; }
+    .dt-badge { width: 50px; height: 50px; }
+    .dt-title { font-size: 16.5px; margin-bottom: 4px; }
+    .dt-sub { font-size: 12px; margin-bottom: 10px; }
+    .dt-receipt { margin-bottom: 10px; padding: 6px 10px; }
+    .dt-done-btn { height: 40px; }
   }
 </style>
 <style>
@@ -1806,7 +1988,7 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
     width: min(760px, 95vw);
   }
   .rv-grid-2 {
-    display: grid !important;
+    display: grid;
     grid-template-columns: 1fr 1.12fr;
     gap: 14px;
     align-items: start;
@@ -1867,6 +2049,10 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
   /* Fix subtle grid switch for #adm-pane-settings */
   #adm-pane-settings[style*="display: flex"] {
     display: grid !important;
+  }
+  #adm-pane-settings[style*="display:none"],
+  #adm-pane-settings[style*="display: none"] {
+    display: none !important;
   }
   @media (max-width: 600px) {
     .rv-grid-2 { grid-template-columns: 1fr; }
@@ -2026,7 +2212,7 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
       <div class="ts-footer-meta">
         <span id="ts-sync-note">বের হলে সেভ হবে</span>
         <button type="button" class="ts-replay-link" id="btn-replay-video">ইনট্রো</button>
-        <span>v৩.৮</span>
+        <span>v৩.৯</span>
       </div>
     </div>
   </div>
@@ -6515,6 +6701,23 @@ boot().catch(err => {
         document.getElementById('don-trx').value = '';
         donStatus.textContent = 'সফলভাবে জমা হয়েছে। অ্যাডমিন যাচাই করে অনুমোদন করলে টপ ১০০ বোর্ডে দেখাবে।';
         showToast('অনুদান জমা হয়েছে');
+        const donMod = document.getElementById('donate-modal');
+        if (donMod) donMod.classList.remove('open');
+        const dtMod = document.getElementById('don-thanks-modal');
+        if (dtMod) {
+          const rn = document.getElementById('dt-rec-name'); if (rn) rn.textContent = name;
+          const ra = document.getElementById('dt-rec-amount'); if (ra) ra.textContent = '৳' + toBn(Math.round(amount));
+          const rm = document.getElementById('dt-rec-method'); if (rm) rm.textContent = method;
+          const rt = document.getElementById('dt-rec-trx'); if (rt) rt.textContent = trxId;
+          const ds = document.getElementById('dt-sub');
+          if (ds) ds.textContent = 'ধন্যবাদ, ' + name + '। আপনার এই মহৎ সহায়তা তিতাসকে আরও সুন্দর ও সমৃদ্ধ করে তুলতে সাহায্য করবে। অ্যাডমিন অনুমোদন করলেই টপ ১০০ বোর্ডে আপনার নাম যুক্ত হবে।';
+          const chk = dtMod.querySelector('.dt-check-path');
+          if (chk) { chk.style.animation = 'none'; void chk.offsetWidth; chk.style.animation = ''; }
+          dtMod.classList.add('open');
+          const dcb = document.getElementById('dt-close-btn');
+          if (dcb) dcb.onclick = () => dtMod.classList.remove('open');
+          dtMod.onclick = (ev) => { if (ev.target === dtMod) dtMod.classList.remove('open'); };
+        }
       } catch (err) {
         console.warn('Donation submit error:', err);
         const c = (err && err.code) ? ' (' + err.code + ')' : '';
@@ -6579,7 +6782,7 @@ boot().catch(err => {
         });
       } catch (err) {
         console.warn('Admin load error:', err);
-        admList.innerHTML = '<p class="rv-note">ডাটা লোড করা যায়নি।</p>';
+        admList.innerHTML = '<p class="rv-note">ডাটা লোড করা যায়নি' + (err && err.code ? ' (' + err.code + ')' : '') + '। ' + (err && err.message ? String(err.message).replace(/[<>]/g, '') : '') + '</p>';
       }
     }
 
@@ -6979,5 +7182,34 @@ boot().catch(err => {
   })();
 
 </script>
+
+<div id="don-thanks-modal" role="dialog" aria-modal="true" aria-labelledby="dt-title">
+  <div class="dt-card">
+    <span class="dt-spark s1" aria-hidden="true"></span>
+    <span class="dt-spark s2" aria-hidden="true"></span>
+    <span class="dt-spark s3" aria-hidden="true"></span>
+    <span class="dt-spark s4" aria-hidden="true"></span>
+    <span class="dt-spark s5" aria-hidden="true"></span>
+    <div class="dt-badge-wrap" aria-hidden="true">
+      <div class="dt-ripple"></div>
+      <div class="dt-ripple r2"></div>
+      <div class="dt-badge">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0c191e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="dt-check-path" d="M5 12.5l4.5 4.5L19 7.5"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="dt-eyebrow">আন্তরিক কৃতজ্ঞতা</div>
+    <h3 class="dt-title" id="dt-title">আপনার অবদান তিতাসের বুকে লেখা থাকল</h3>
+    <p class="dt-sub" id="dt-sub">আপনার সহায়তা তিতাসকে আরও সুন্দর ও সমৃদ্ধ করে তুলতে সাহায্য করবে। অ্যাডমিন যাচাই করে অনুমোদন করলেই টপ ১০০ বোর্ডে আপনার নাম জ্বলজ্বল করবে।</p>
+    <div class="dt-receipt">
+      <div class="dt-receipt-item"><span>দাতার নাম</span><strong id="dt-rec-name">—</strong></div>
+      <div class="dt-receipt-item"><span>পরিমাণ</span><strong class="dt-amt" id="dt-rec-amount">৳০</strong></div>
+      <div class="dt-receipt-item"><span>মাধ্যম</span><strong id="dt-rec-method">bKash</strong></div>
+      <div class="dt-receipt-item"><span>TrxID</span><strong id="dt-rec-trx">—</strong></div>
+    </div>
+    <button type="button" class="dt-done-btn" id="dt-close-btn">সম্পন্ন</button>
+  </div>
+</div>
 </body>
 </html>
