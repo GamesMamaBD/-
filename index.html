@@ -10,7 +10,7 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>তিতাস একটি নদীর নাম — v3.7</title>
+<title>তিতাস একটি নদীর নাম — v3.8</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -126,6 +126,50 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
   #start p{font-size:14px;color:#c7d4d6;text-align:center;max-width:290px;line-height:1.5}
   #start-btn{font:700 22px 'Hind Siliguri',system-ui,sans-serif;padding:16px 38px;border:0;border-radius:30px;background:linear-gradient(#f7d58e,#e0a94a);color:#2b1c08;box-shadow:0 10px 30px #0008;min-width:250px}
   #start-btn:disabled{opacity:.6}
+
+  /* v3.8: keep modals above fullscreen button & fit admin settings without scrolling */
+  .rv-overlay, .rv-modal-wrap, #admin-modal, #donate-modal, #lb-modal {
+    z-index: 260 !important;
+  }
+  .ts-fs-btn {
+    z-index: 120 !important;
+  }
+  @media (max-height: 460px) and (orientation: landscape) {
+    #adm-pane-settings {
+      padding: 10px 14px !important;
+      gap: 10px !important;
+      overflow-y: hidden !important;
+    }
+    #adm-pane-settings .rv-form-field {
+      margin-bottom: 6px !important;
+    }
+    #adm-pane-settings .rv-form-field label {
+      font-size: 11px !important;
+      margin-bottom: 2px !important;
+    }
+    #adm-pane-settings .rv-input {
+      padding: 6px 8px !important;
+      font-size: 12.5px !important;
+    }
+    #adm-pane-settings .adm-textarea {
+      min-height: 44px !important;
+      padding: 6px 8px !important;
+      font-size: 12px !important;
+    }
+    #adm-pane-settings .adm-toggle-row {
+      padding: 6px 10px !important;
+      margin-bottom: 6px !important;
+    }
+    #admin-modal .rv-modal-head {
+      padding: 8px 14px !important;
+    }
+    #admin-modal .rv-tabs button {
+      padding: 7px 8px !important;
+    }
+    #admin-modal .rv-modal-foot {
+      padding: 6px 14px !important;
+    }
+  }
 </style>
 <style>
   :root {
@@ -1982,7 +2026,7 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
       <div class="ts-footer-meta">
         <span id="ts-sync-note">বের হলে সেভ হবে</span>
         <button type="button" class="ts-replay-link" id="btn-replay-video">ইনট্রো</button>
-        <span>v৩.৭</span>
+        <span>v৩.৮</span>
       </div>
     </div>
   </div>
@@ -5662,7 +5706,7 @@ boot().catch(err => {
   };
 
   window.__fsRest = (function() {
-    const BASE = 'https://firestore.googleapis.com/v1/projects/titas-river-d4187/databases/(default)/documents';
+    const BASE = 'https://firestore.googleapis.com/v1/projects/titas-river-d4187/databases/default/documents';
     function encVal(v) {
       if (v === null || v === undefined) return { nullValue: null };
       if (typeof v === 'boolean') return { booleanValue: v };
@@ -5742,9 +5786,17 @@ boot().catch(err => {
       }
     }
     return {
-      getDoc: async (path) => decDoc(await req('GET', path, null, null, false)),
+      getDoc: async (path, needAuth) => decDoc(await req('GET', path, null, null, !!needAuth)),
       addDoc: (collection, data) => req('POST', '/' + collection, data, null, true),
-      patchDoc: (path, data) => req('PATCH', path, data, Object.keys(data), true)
+      patchDoc: (path, data) => req('PATCH', path, data, Object.keys(data), true),
+      listDocs: async (collection, pageSize, needAuth) => {
+        const res = await req('GET', '/' + collection + '?pageSize=' + (pageSize || 100), null, null, !!needAuth);
+        const docs = (res && res.documents) || [];
+        return docs.map(d => {
+          const parts = String(d.name || '').split('/');
+          return Object.assign({ _id: parts[parts.length - 1] || '' }, decDoc(d));
+        });
+      }
     };
   })();
   window.showToast = showToast;
@@ -6488,13 +6540,9 @@ boot().catch(err => {
       }
       admList.innerHTML = '<p class="rv-note">লোড হচ্ছে...</p>';
       try {
-        if (!AuthService.db) await AuthService.init();
-        const snap = await AuthService.db.collection('donations')
-          .orderBy('createdAt', 'desc')
-          .limit(60)
-          .get();
-        const items = [];
-        snap.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
+        const dDocs = await window.__fsRest.listDocs('donations', 100, true);
+        const items = dDocs.map(d => Object.assign({ id: d._id }, d));
+        items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         if (!items.length) {
           admList.innerHTML = '<p class="rv-note">এখনও কোনো অনুদান আবেদন নেই।</p>';
           return;
@@ -6740,16 +6788,14 @@ boot().catch(err => {
     async function refreshAdminAll() {
       if (!isAdmin()) return;
       try {
-        if (!AuthService.db) await AuthService.init();
-        const [uSnap, dSnap] = await Promise.all([
-          AuthService.db.collection('users').limit(300).get(),
-          AuthService.db.collection('donations').orderBy('createdAt', 'desc').limit(100).get()
+        const [uDocs, dDocs] = await Promise.all([
+          window.__fsRest.listDocs('users', 300, true),
+          window.__fsRest.listDocs('donations', 100, true)
         ]);
-        cachedUsers = [];
-        uSnap.forEach(doc => cachedUsers.push({ uid: doc.id, ...doc.data() }));
+        cachedUsers = uDocs.map(d => Object.assign({ uid: d.uid || d._id }, d));
         cachedUsers.sort((a, b) => (b.lastLoginAt || b.updatedAt || 0) - (a.lastLoginAt || a.updatedAt || 0));
-        cachedDonations = [];
-        dSnap.forEach(doc => cachedDonations.push({ id: doc.id, ...doc.data() }));
+        cachedDonations = dDocs.map(d => Object.assign({ id: d._id }, d));
+        cachedDonations.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         updateKPIs();
         renderUsersList((document.getElementById('adm-user-search') || {}).value);
         await loadLiveAppConfig();
