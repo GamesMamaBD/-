@@ -10,7 +10,7 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>তিতাস একটি নদীর নাম — v3.5</title>
+<title>তিতাস একটি নদীর নাম — v3.7</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -1745,6 +1745,97 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
   }
   #rv-restore-fs.show { display: inline-flex; }
 
+
+  /* =====================================================================
+   * TITAS v3.6: ZERO-SCROLL LANDSCAPE MODALS & LIVELY MOTION POLISH
+   * ===================================================================== */
+  @keyframes rvModalIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .rv-modal.open .rv-modal-box {
+    animation: rvModalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 173, 99, 0.22);
+    background: linear-gradient(165deg, #12262e 0%, #0b181d 100%);
+  }
+  .rv-modal-box.wide-compact {
+    width: min(760px, 95vw);
+  }
+  .rv-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1.12fr;
+    gap: 14px;
+    align-items: start;
+    overflow-y: auto;
+  }
+  .rv-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rv-form-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .rv-act-btn.mini {
+    min-height: 30px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+  }
+  .rv-pay-card.bkash {
+    border-top: 2px solid #e2136e;
+    background: linear-gradient(180deg, rgba(226, 19, 110, 0.14) 0%, rgba(8, 17, 21, 0.6) 100%);
+  }
+  .rv-pay-card.nagad {
+    border-top: 2px solid #f7941d;
+    background: linear-gradient(180deg, rgba(247, 148, 29, 0.14) 0%, rgba(8, 17, 21, 0.6) 100%);
+  }
+  .rv-act-btn.primary {
+    background: linear-gradient(180deg, #f6f0e3 0%, #e4d8c0 100%);
+    color: #0d1b20;
+    border-color: #f6f0e3;
+    transition: transform 0.12s ease, box-shadow 0.15s ease;
+  }
+  .rv-act-btn.primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(212, 173, 99, 0.28);
+  }
+  .ts-btn {
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease !important;
+  }
+  .ts-btn:hover:not(:disabled) {
+    transform: translateX(2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+  }
+  .ts-btn-primary {
+    background: linear-gradient(180deg, #f7f2e8 0%, #e7dcc6 100%) !important;
+    border-left: 3px solid #c9513f !important;
+  }
+  .ts-btn-story {
+    background: linear-gradient(90deg, rgba(212, 173, 99, 0.18) 0%, rgba(12, 25, 30, 0.65) 100%) !important;
+    border-color: rgba(212, 173, 99, 0.45) !important;
+    border-left: 3px solid #d4ad63 !important;
+  }
+  .ts-btn-admin {
+    background: linear-gradient(90deg, rgba(212, 173, 99, 0.22) 0%, rgba(12, 25, 30, 0.68) 100%) !important;
+  }
+  /* Fix subtle grid switch for #adm-pane-settings */
+  #adm-pane-settings[style*="display: flex"] {
+    display: grid !important;
+  }
+  @media (max-width: 600px) {
+    .rv-grid-2 { grid-template-columns: 1fr; }
+    .rv-form-2x2 { grid-template-columns: 1fr; }
+  }
+  @media (max-height: 440px) {
+    .rv-modal-head { padding: 8px 14px; }
+    .rv-modal-body { padding: 10px 14px; gap: 7px; }
+    .rv-modal-foot { padding: 7px 14px; }
+    .rv-input, .rv-select { min-height: 36px; padding: 5px 9px; font-size: 13px; }
+    .rv-note { font-size: 12px; line-height: 1.4; }
+  }
+
 </style></head>
 <body>
 <div id="ts-preload" role="status" aria-live="polite" aria-label="তিতাস একটি নদীর নাম লোড হচ্ছে">
@@ -1891,7 +1982,7 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
       <div class="ts-footer-meta">
         <span id="ts-sync-note">বের হলে সেভ হবে</span>
         <button type="button" class="ts-replay-link" id="btn-replay-video">ইনট্রো</button>
-        <span>v৩.৫</span>
+        <span>v৩.৭</span>
       </div>
     </div>
   </div>
@@ -1945,47 +2036,51 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
 </div>
 
 <div class="rv-modal" id="donate-modal" role="dialog" aria-label="অনুদান ফর্ম">
-  <div class="rv-modal-box narrow">
+  <div class="rv-modal-box wide-compact">
     <div class="rv-modal-head">
       <h3>গেমের জন্য অনুদান</h3>
       <button type="button" class="rv-icon-close" id="close-donate-btn" aria-label="বন্ধ করুন">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
-    <div class="rv-modal-body">
-      <p class="rv-note">নতুন আপডেট ও স্টোরি মোড তৈরিতে সহায়তা করতে চাইলে নিচের নাম্বারে টাকা পাঠিয়ে ফর্মটি জমা দিন। অ্যাডমিন যাচাই করে অনুমোদন করলে আপনার নাম টপ ১০০ অনুদানকারীর বোর্ডে যুক্ত হবে।</p>
-      <div class="rv-pay-cards">
-        <div class="rv-pay-card bkash">
-          <span class="rv-pay-label">বিকাশ (Personal)</span>
-          <span class="rv-pay-num" id="pay-num-bkash">01XXXXXXXXX</span>
-          <button type="button" class="rv-act-btn" id="copy-bkash-btn">কপি</button>
+    <div class="rv-modal-body rv-grid-2">
+      <div class="rv-col">
+        <p class="rv-note" style="margin:0">নিচের নাম্বারে টাকা পাঠিয়ে ডান পাশের তথ্য জমা দিন। অ্যাডমিন অনুমোদন করলে টপ ১০০ বোর্ডে যুক্ত হবে।</p>
+        <div class="rv-pay-cards">
+          <div class="rv-pay-card bkash">
+            <span class="rv-pay-label">বিকাশ (Personal)</span>
+            <span class="rv-pay-num" id="pay-num-bkash">01XXXXXXXXX</span>
+            <button type="button" class="rv-act-btn mini" id="copy-bkash-btn">কপি</button>
+          </div>
+          <div class="rv-pay-card nagad">
+            <span class="rv-pay-label">নগদ (Personal)</span>
+            <span class="rv-pay-num" id="pay-num-nagad">01XXXXXXXXX</span>
+            <button type="button" class="rv-act-btn mini" id="copy-nagad-btn">কপি</button>
+          </div>
         </div>
-        <div class="rv-pay-card nagad">
-          <span class="rv-pay-label">নগদ (Personal)</span>
-          <span class="rv-pay-num" id="pay-num-nagad">01XXXXXXXXX</span>
-          <button type="button" class="rv-act-btn" id="copy-nagad-btn">কপি</button>
+        <p class="rv-note" id="don-status-msg" style="min-height:18px;margin:0"></p>
+      </div>
+      <div class="rv-col rv-form-2x2">
+        <div class="rv-form-field">
+          <label for="don-method">মাধ্যম</label>
+          <select id="don-method" class="rv-select">
+            <option value="bKash">বিকাশ</option>
+            <option value="Nagad">নগদ</option>
+          </select>
+        </div>
+        <div class="rv-form-field">
+          <label for="don-amount">পরিমাণ (BDT)</label>
+          <input type="number" id="don-amount" class="rv-input" min="1" step="1" placeholder="যেমন: 100">
+        </div>
+        <div class="rv-form-field">
+          <label for="don-name">আপনার নাম</label>
+          <input type="text" id="don-name" class="rv-input" maxlength="40" placeholder="আপনার নাম">
+        </div>
+        <div class="rv-form-field">
+          <label for="don-trx">TrxID</label>
+          <input type="text" id="don-trx" class="rv-input" maxlength="40" placeholder="9X7A2BCDEF">
         </div>
       </div>
-      <div class="rv-form-field">
-        <label for="don-method">মাধ্যম</label>
-        <select id="don-method" class="rv-select">
-          <option value="bKash">বিকাশ</option>
-          <option value="Nagad">নগদ</option>
-        </select>
-      </div>
-      <div class="rv-form-field">
-        <label for="don-name">আপনার নাম (পরিবর্তনযোগ্য)</label>
-        <input type="text" id="don-name" class="rv-input" maxlength="40" placeholder="আপনার নাম লিখুন">
-      </div>
-      <div class="rv-form-field">
-        <label for="don-amount">টাকার পরিমাণ (BDT)</label>
-        <input type="number" id="don-amount" class="rv-input" min="1" step="1" placeholder="যেমন: 100">
-      </div>
-      <div class="rv-form-field">
-        <label for="don-trx">ট্রানজেকশন আইডি (TrxID)</label>
-        <input type="text" id="don-trx" class="rv-input" maxlength="40" placeholder="যেমন: 9X7A2BCDEF">
-      </div>
-      <p class="rv-note" id="don-status-msg"></p>
     </div>
     <div class="rv-modal-foot">
       <button type="button" class="rv-act-btn" id="cancel-donate-btn">বাতিল</button>
@@ -2027,28 +2122,31 @@ const P=EventTarget.prototype,add=P.addEventListener,rem=P.removeEventListener;P
     <div class="rv-modal-body" id="adm-pane-donations" style="display:none">
       <div class="rv-slot-list" id="admin-don-list"></div>
     </div>
-    <div class="rv-modal-body" id="adm-pane-settings" style="display:none">
-      <p class="rv-note">এখান থেকে বিকাশ ও নগদ নাম্বার আপডেট করলে সকল প্লেয়ারের অনুদান ফর্মে সাথে সাথে লাইভ আপডেট হবে।</p>
-      <div class="rv-form-field">
-        <label for="cfg-bkash">বিকাশ নাম্বার (Personal)</label>
-        <input type="text" id="cfg-bkash" class="rv-input" maxlength="20" placeholder="01XXXXXXXXX">
+    <div class="rv-modal-body rv-grid-2" id="adm-pane-settings" style="display:none">
+      <div class="rv-col">
+        <div class="rv-form-field">
+          <label for="cfg-bkash">বিকাশ নাম্বার (Personal)</label>
+          <input type="text" id="cfg-bkash" class="rv-input" maxlength="20" placeholder="01XXXXXXXXX">
+        </div>
+        <div class="rv-form-field">
+          <label for="cfg-nagad">নগদ নাম্বার (Personal)</label>
+          <input type="text" id="cfg-nagad" class="rv-input" maxlength="20" placeholder="01XXXXXXXXX">
+        </div>
+        <p class="rv-note" id="adm-cfg-status" style="margin:0"></p>
       </div>
-      <div class="rv-form-field">
-        <label for="cfg-nagad">নগদ নাম্বার (Personal)</label>
-        <input type="text" id="cfg-nagad" class="rv-input" maxlength="20" placeholder="01XXXXXXXXX">
+      <div class="rv-col">
+        <div class="rv-form-field">
+          <label for="cfg-broadcast">ব্রডকাস্ট ঘোষণা (সব প্লেয়ারকে দেখাবে)</label>
+          <textarea id="cfg-broadcast" class="adm-textarea" style="min-height:60px" maxlength="220" placeholder="যেমন: নতুন আপডেট আসছে!"></textarea>
+        </div>
+        <div class="adm-toggle-row">
+          <span>ব্রডকাস্ট চালু রাখুন</span>
+          <input type="checkbox" id="cfg-broadcast-active">
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="rv-act-btn primary" id="btn-save-admin-cfg">সেটিংস সেভ করুন</button>
+        </div>
       </div>
-      <div class="rv-form-field">
-        <label for="cfg-broadcast">ব্রডকাস্ট বার্তা (সব প্লেয়ারকে দেখাবে)</label>
-        <textarea id="cfg-broadcast" class="adm-textarea" maxlength="220" placeholder="যেমন: নতুন আপডেট আসছে খুব শীঘ্রই!"></textarea>
-      </div>
-      <div class="adm-toggle-row">
-        <span>ব্রডকাস্ট চালু রাখুন</span>
-        <input type="checkbox" id="cfg-broadcast-active">
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button type="button" class="rv-act-btn primary" id="btn-save-admin-cfg">সেটিংস সেভ করুন</button>
-      </div>
-      <p class="rv-note" id="adm-cfg-status"></p>
     </div>
     <div class="rv-modal-foot">
       <button type="button" class="rv-act-btn" id="refresh-admin-btn">রিফ্রেশ</button>
@@ -5203,6 +5301,9 @@ boot().catch(err => {
         this.auth = window.firebase.auth();
         this.db = window.firebase.firestore();
         try {
+          this.db.settings({ experimentalForceLongPolling: true, merge: true });
+        } catch (se) {}
+        try {
           if (window.firebase.auth.Auth && window.firebase.auth.Auth.Persistence) {
             await this.auth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL);
           }
@@ -5545,6 +5646,107 @@ boot().catch(err => {
   let toastTimer = null;
   let pendingConfirmAction = null;
 
+
+  window.__withTimeout = function(promise, ms) {
+    let t;
+    return Promise.race([
+      Promise.resolve(promise).finally(() => clearTimeout(t)),
+      new Promise((_, reject) => {
+        t = setTimeout(() => {
+          const err = new Error('সময় শেষ — সার্ভার থেকে উত্তর আসেনি।');
+          err.code = 'timeout';
+          reject(err);
+        }, ms || 8000);
+      })
+    ]);
+  };
+
+  window.__fsRest = (function() {
+    const BASE = 'https://firestore.googleapis.com/v1/projects/titas-river-d4187/databases/(default)/documents';
+    function encVal(v) {
+      if (v === null || v === undefined) return { nullValue: null };
+      if (typeof v === 'boolean') return { booleanValue: v };
+      if (typeof v === 'number') {
+        return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+      }
+      return { stringValue: String(v) };
+    }
+    function encFields(obj) {
+      const out = {};
+      Object.keys(obj).forEach(k => { out[k] = encVal(obj[k]); });
+      return { fields: out };
+    }
+    function decVal(v) {
+      if (!v) return undefined;
+      if ('stringValue' in v) return v.stringValue;
+      if ('booleanValue' in v) return v.booleanValue;
+      if ('integerValue' in v) return Number(v.integerValue);
+      if ('doubleValue' in v) return Number(v.doubleValue);
+      if ('nullValue' in v) return null;
+      return undefined;
+    }
+    function decDoc(doc) {
+      const out = {};
+      const f = (doc && doc.fields) || {};
+      Object.keys(f).forEach(k => { out[k] = decVal(f[k]); });
+      return out;
+    }
+    async function getAuthHeaders(needAuth) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (needAuth) {
+        if (!window.AuthService || !window.AuthService.user) {
+          const e = new Error('প্রথমে Google দিয়ে লগইন করুন।');
+          e.code = 'unauthenticated';
+          throw e;
+        }
+        const tok = await window.__withTimeout(window.AuthService.user.getIdToken(), 6000);
+        headers['Authorization'] = 'Bearer ' + tok;
+      }
+      return headers;
+    }
+    async function req(method, path, bodyObj, maskKeys, needAuth) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 8000);
+      try {
+        const headers = await getAuthHeaders(needAuth);
+        let url = BASE + path;
+        if (maskKeys && maskKeys.length) {
+          url += (url.includes('?') ? '&' : '?') + maskKeys.map(k => 'updateMask.fieldPaths=' + encodeURIComponent(k)).join('&');
+        }
+        const res = await fetch(url, {
+          method,
+          headers,
+          body: bodyObj ? JSON.stringify(encFields(bodyObj)) : undefined,
+          signal: ctrl ? ctrl.signal : undefined,
+          cache: 'no-store'
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const status = (data.error && data.error.status) ? data.error.status : ('HTTP-' + res.status);
+          const msg = (data.error && data.error.message) ? data.error.message : ('সার্ভার ত্রুটি (' + res.status + ')');
+          const err = new Error(msg);
+          err.code = status.toLowerCase().replace(/_/g, '-');
+          err.httpStatus = res.status;
+          throw err;
+        }
+        return data;
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          const te = new Error('৮ সেকেন্ডেও সার্ভার থেকে উত্তর আসেনি। ইন্টারনেট সংযোগ পরীক্ষা করুন।');
+          te.code = 'timeout';
+          throw te;
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    return {
+      getDoc: async (path) => decDoc(await req('GET', path, null, null, false)),
+      addDoc: (collection, data) => req('POST', '/' + collection, data, null, true),
+      patchDoc: (path, data) => req('PATCH', path, data, Object.keys(data), true)
+    };
+  })();
   window.showToast = showToast;
   function showToast(msg) {
     if (!saveToast) return;
@@ -6240,10 +6442,14 @@ boot().catch(err => {
 
       const btn = document.getElementById('submit-donate-btn');
       if (btn) btn.disabled = true;
-      donStatus.textContent = 'জমা হচ্ছে...';
+      let sec = 0;
+      const tick = () => {
+        if (donStatus) donStatus.textContent = 'জমা হচ্ছে... (' + toBn(sec) + ' সে.)';
+      };
+      tick();
+      const ticker = setInterval(() => { sec++; tick(); }, 1000);
       try {
-        if (!AuthService.db) await AuthService.init();
-        await AuthService.db.collection('donations').add({
+        await window.__fsRest.addDoc('donations', {
           uid: AuthService.user.uid,
           email: AuthService.user.email || '',
           name: name,
@@ -6259,8 +6465,16 @@ boot().catch(err => {
         showToast('অনুদান জমা হয়েছে');
       } catch (err) {
         console.warn('Donation submit error:', err);
-        donStatus.textContent = 'জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+        const c = (err && err.code) ? ' (' + err.code + ')' : '';
+        if (err && err.code === 'permission-denied') {
+          donStatus.textContent = 'অনুমতি নেই (permission-denied)। Google দিয়ে লগইন আছেন কিনা দেখুন।';
+        } else if (err && err.code === 'not-found') {
+          donStatus.textContent = 'Firestore ডাটাবেস পাওয়া যায়নি (not-found)।';
+        } else {
+          donStatus.textContent = (err && err.message ? err.message : 'জমা দিতে সমস্যা হয়েছে।') + c;
+        }
       } finally {
+        clearInterval(ticker);
         if (btn) btn.disabled = false;
       }
     }
@@ -6306,7 +6520,7 @@ boot().catch(err => {
             const act = b.getAttribute('data-adm-act');
             b.disabled = true;
             try {
-              await AuthService.db.collection('donations').doc(id).update({ status: act, reviewedAt: Date.now() });
+              await window.__fsRest.patchDoc('/donations/' + encodeURIComponent(id), { status: act, reviewedAt: Date.now() });
               showToast(act === 'approved' ? 'অনুদান অনুমোদিত' : 'অনুদান বাতিল');
               loadAdminDonations();
             } catch (e) {
@@ -6403,11 +6617,8 @@ boot().catch(err => {
     async function loadLiveAppConfig() {
       if (isOfflineFile() || !AuthService.isConfigured()) return;
       try {
-        if (!AuthService.db) await AuthService.init();
-        if (!AuthService.db) return;
-        const doc = await AuthService.db.collection('config').doc('app').get();
-        if (!doc.exists) return;
-        const cfg = doc.data() || {};
+        const cfg = await window.__fsRest.getDoc('/config/app');
+        if (!cfg || !Object.keys(cfg).length) return;
         if (cfg.bkash) {
           DONATION_NUMBERS.bkash = cfg.bkash;
           const b = document.getElementById('pay-num-bkash'); if (b) b.textContent = cfg.bkash;
@@ -6498,7 +6709,7 @@ boot().catch(err => {
           const nextBan = btn.getAttribute('data-ban-next') === '1';
           btn.disabled = true;
           try {
-            await AuthService.db.collection('users').doc(uid).set({ banned: nextBan, updatedAt: Date.now() }, { merge: true });
+            await window.__fsRest.patchDoc('/users/' + encodeURIComponent(uid), { banned: nextBan, updatedAt: Date.now() });
             const target = cachedUsers.find(x => x.uid === uid);
             if (target) target.banned = nextBan;
             updateKPIs();
@@ -6568,21 +6779,44 @@ boot().catch(err => {
       const bm = ((document.getElementById('cfg-broadcast') || {}).value || '').trim();
       const ba = !!(document.getElementById('cfg-broadcast-active') || {}).checked;
       saveCfgBtn.disabled = true;
-      if (st) st.textContent = 'সেভ হচ্ছে...';
+      let sec = 0;
+      const tick = () => {
+        if (st) st.textContent = 'সেভ হচ্ছে... (' + toBn(sec) + ' সে.)';
+      };
+      tick();
+      const ticker = setInterval(() => { sec++; tick(); }, 1000);
       try {
-        await AuthService.db.collection('config').doc('app').set({
+        const payload = {
           bkash: bk || DONATION_NUMBERS.bkash,
           nagad: ng || DONATION_NUMBERS.nagad,
           broadcastMsg: bm,
           broadcastActive: ba,
           updatedAt: Date.now()
-        }, { merge: true });
-        await loadLiveAppConfig();
+        };
+        await window.__fsRest.patchDoc('/config/app', payload);
+        DONATION_NUMBERS.bkash = payload.bkash;
+        DONATION_NUMBERS.nagad = payload.nagad;
+        const nb = document.getElementById('pay-num-bkash'); if (nb) nb.textContent = payload.bkash;
+        const nn = document.getElementById('pay-num-nagad'); if (nn) nn.textContent = payload.nagad;
+        const brBar = document.getElementById('rv-broadcast-bar');
+        const brTxt = document.getElementById('rv-broadcast-text');
+        if (brBar && brTxt) {
+          brTxt.textContent = payload.broadcastMsg;
+          brBar.classList.toggle('show', payload.broadcastActive && !!payload.broadcastMsg);
+        }
         if (st) st.textContent = 'সফলভাবে সেভ ও লাইভ আপডেট হয়েছে।';
         showToast('সেটিংস সেভ হয়েছে');
       } catch (e) {
-        if (st) st.textContent = 'সেভ করা যায়নি। Firestore রুলস পরীক্ষা করুন।';
+        const c = (e && e.code) ? ' (' + e.code + ')' : '';
+        if (st) {
+          if (e && e.code === 'permission-denied') {
+            st.textContent = 'অনুমতি নেই (permission-denied)। অ্যাডমিন জিমেইল দিয়ে লগইন করুন।';
+          } else {
+            st.textContent = (e && e.message ? e.message : 'সেভ করা যায়নি') + c;
+          }
+        }
       } finally {
+        clearInterval(ticker);
         saveCfgBtn.disabled = false;
       }
     });
